@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>AromaFlow: El Viaje del Aromático</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f5f5f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 20px 10px;
+            margin: 0;
+        }
+        .contenedor {
+            background-color: #1e293b;
+            border: 2px solid #deff9a;
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        h1 {
+            color: #deff9a;
+            margin: 0 0 5px 0;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* BARRA DE PROGRESO */
+        .contenedor-progreso {
+            background-color: #334155;
+            border-radius: 20px;
+            height: 20px;
+            width: 100%;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        .barra-progreso {
+            background-color: #deff9a;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* SECCIÓN: DATO CURIOSO / ANALOGÍA */
+        .dato-curioso-caja {
+            background-color: #0f172a;
+            border: 1px dashed #38bdf8;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin: 15px 0;
+            text-align: left;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .dato-curioso-titulo {
+            color: #38bdf8;
+            font-weight: bold;
+            margin: 0 0 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .marcador {
+            background-color: #0f172a;
+            padding: 10px 20px;
+            border-radius: 6px;
+            display: inline-flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            border: 1px solid #334155;
+        }
+        
+        /* AVATAR DEL PERSONAJE */
+        .avatar-zona {
+            font-size: 4rem;
+            margin: 10px 0;
+            animation: flotar 3s ease-in-out infinite;
+        }
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .consola {
+            background-color: #020617;
+            border-left: 4px solid #deff9a;
+            padding: 15px;
+            text-align: left;
+            min-height: 100px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        .zona-botones {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .btn {
+            background-color: #deff9a;
+            color: #0f172a;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+        .btn:hover {
+            background-color: #c4f069;
+            transform: translateY(-1px);
+        }
+        .btn-info { background-color: #38bdf8; color: #0f172a; }
+        .btn-info:hover { background-color: #0ea5e9; }
+        .btn-reiniciar { background-color: #ef4444; color: white; }
+        .btn-reiniciar:hover { background-color: #dc2626; }
+
+        /* GRÁFICO DE INDICADORES (KPIs) */
+        .grafico-kpi {
+            display: none;
+            text-align: left;
+            margin-top: 20px;
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+        .barra-kpi {
+            background: #334155;
+            height: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .llenado-kpi {
+            height: 100%;
+            width: 0%;
+            transition: width 1s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>AromaFlow</h1>
+        <p style="color: #94a3b8; margin: 0;">¡Ayuda al compuesto aromático a llegar a su cliente!</p>
+        
+        <!-- Barra de progreso de la cadena de suministro -->
+        <div class="contenedor-progreso">
+            <div class="barra-progreso" id="barra-logistica"></div>
+        </div>
+
+        <!-- LA ANALOGÍA COMO DATO CURIOSO -->
+        <div class="dato-curioso-caja">
+            <div class="dato-curioso-titulo">💡 ¿Sabías que? El Benceno y la Ingeniería Industrial son almas gemelas...</div>
+            <span style="color: #cbd5e1;">
+                En química, el anillo del <strong>Benceno</strong> es famoso por su "resonancia": sus electrones no están quietos en un solo lugar, sino que se <strong>distribuyen uniformemente</strong> para darle una estabilidad indestructible. 
+                En <strong>Ingeniería Industrial</strong> hacemos exactamente lo mismo: no dejamos los recursos varados en un solo punto, sino que <strong>optimizamos y distribuimos los flujos de trabajo, dinero y tiempo</strong> para que toda la empresa sea estable, resistente y eficiente ante cualquier crisis. ¡La resonancia química es la optimización industrial de la naturaleza!
+            </span>
+        </div>
+
+        <div class="marcador">
+            <div>Presupuesto: $<span id="txt-dinero">1000</span></div>
+            <div>Componente: <span id="txt-producto">Ninguno</span></div>
+        </div>
+
+        <!-- El personaje que habla -->
+        <div class="avatar-zona" id="avatar-personaje">🏭</div>
+
+        <div class="consola" id="consola-texto">
+            ¡Hola! Soy el Sistema Automatizado de la planta. Un cliente internacional acaba de solicitar un lote urgente de un compuesto aromático de alta estabilidad molecular. ¿A quién vamos a producir hoy?
+        </div>
+        
+        <div class="zona-botones" id="contenedor-botones"></div>
+
+        <!-- Sección de gráficos de Ingeniería Industrial -->
+        <div class="grafico-kpi" id="grafico-resultados">
+            <h4 style="color: #deff9a; margin: 0 0 10px 0; text-transform: uppercase;">Indicadores de Gestión (KPIs):</h4>
+            <label>Eficiencia de Costos:</label>
+            <div class="barra-kpi"><div class="llenado-kpi" id="kpi-costos" style="background: #38bdf8;"></div></div>
+            <label>Control de Calidad (Pureza):</label>
+            <div class="barra-kpi"><div class="llenado-kpi" id="kpi-calidad" style="background: #a855f7;"></div></div>
+            <label>Optimización del Tiempo:</label>
+            <div class="barra-kpi"><div class="llenado-kpi" id="kpi-tiempo" style="background: #eab308;"></div></div>
+        </div>
+    </div>
+
+    <script>
+        // Estado inicial del sistema
+        let dinero = 1000;
+        let productoSeleccionado = "";
+        let emojiProducto = "🏭";
+        let purezaMateriaPrima = 0;
+        let kpiCostos = 100;
+        let kpiCalidad = 0;
+        let kpiTiempo = 100;
+
+        const txtDinero = document.getElementById('txt-dinero');
+        const txtProducto = document.getElementById('txt-producto');
+        const consola = document.getElementById('consola-texto');
+        const zonaBotones = document.getElementById('contenedor-botones');
+        const avatar = document.getElementById('avatar-personaje');
+        const barraLogistica = document.getElementById('barra-logistica');
+
+        function actualizarInterfaz(progresoPorcentaje) {
+            txtDinero.innerText = dinero;
+            txtProducto.innerText = productoSeleccionado ? (emojiProducto + " " + productoSeleccionado) : "Ninguno";
+            if(progresoPorcentaje !== undefined) {
+                barraLogistica.style.width = progresoPorcentaje + "%";
+            }
+        }
+
+        function escribirEnConsola(texto) {
+            consola.innerHTML = texto;
+        }
+
+        function mostrarExplicacionAromaticos() {
+            alert(
+                "💡 CONEXIÓN INDUSTRIAL:\n\n" +
+                "Los compuestos aromáticos (como el Benceno) no se llaman así en la industria por su olor, sino por su estructura de anillo altamente estable.\n\n" +
+                "Son la base para crear plásticos, medicinas y polímeros. El reto del Ingeniero Industrial no es mezclar los químicos, sino optimizar los costos, evitar retrasos y garantizar que el producto no se destruya en el camino."
+            );
+        }
+
+        // FASE 0: Inicio
+        function iniciarJuego() {
+            dinero = 1000;
+            productoSeleccionado = "";
+            emojiProducto = "🏭";
+            purezaMateriaPrima = 0;
+            kpiCostos = 100;
+            kpiCalidad = 0;
+            kpiTiempo = 100;
+            
+            avatar.innerText = "🏭";
+            document.getElementById('grafico-resultados').style.display = 'none';
+            consola.style.borderLeft = "4px solid #deff9a";
+            actualizarInterfaz(5);
+            
+            escribirEnConsola("<strong>[PLANTA DE PRODUCCIÓN]:</strong> Por favor, selecciona el compuesto molecular que deseas encarnar para esta simulación logística:");
+            
+            zonaBotones.innerHTML = `
+                <button class="btn" onclick="seleccionarProducto('Benceno', '🧪')">Encarnar a Benceno 🧪 (Base Petroquímica)</button>
+                <button class="btn" onclick="seleccionarProducto('Tolueno', '🎨')">Encarnar a Tolueno 🎨 (Para Disolventes)</button>
+                <button class="btn" onclick="seleccionarProducto('Anisol', '🌸')">Encarnar a Anisol 🌸 (Esencia de Perfumería)</button>
+                <button class="btn btn-info" onclick="mostrarExplicacionAromaticos()">¿Qué es un Aromático? (Teoría Rápida)</button>
+            `;
+        }
+
+        function seleccionarProducto(nombre, emoji) {
+            productoSeleccionado = nombre;
+            emojiProducto = emoji;
+            avatar.innerText = emoji;
+            actualizarInterfaz(20);
+            
+            escribirEnConsola("<strong>" + emoji + " " + nombre + ":</strong> ¡Hola! Ya cobré vida en los planos de la fábrica. Mi sueño es llegar intacto al cliente internacional, pero para eso necesitas gestionar bien los recursos. ¿Vamos a comprar mis componentes?");
+            
+            zonaBotones.innerHTML = `
+                <button class="btn" onclick="faseSuministros()">¡Sí! Ir a FASE 1: Suministros</button>
+            `;
+        }
+
+        // FASE 1: Suministros
+        function faseSuministros() {
+            actualizarInterfaz(40);
+            escribirEnConsola("<strong>" + emojiProducto + " " + productoSeleccionado + ":</strong> Estamos en el departamento de compras. Hay dos proveedores disponibles para mis materias primas esenciales:");
+            
+            zonaBotones.innerHTML = `
+                <button class="btn" onclick="elegirSuministro('barato')">Materia Prima Genérica (-$200) | Pureza: 50%</button>
+                <button class="btn" onclick="elegirSuministro('premium')">Materia Prima Certificada (-$500) | Pureza: 95%</button>
+            `;
+        }
+
+        function elegirSuministro(opcion) {
+            if (opcion === 'barato') {
+                dinero -= 200;
+                purezaMateriaPrima = 50; 
+                kpiCostos = 90;
+                kpiCalidad = 50;
+                avatar.innerText = "🤢";
+                escribirEnConsola("<strong>🤢 " + productoSeleccionado + ":</strong> ¡Ay! Compraste reactivos baratos llenos de impurezas. Me siento un poco inestable estructuralmente, pero ahorraste dinero. Veamos si resisto el reactor químico...");
+            } else {
+                dinero -= 500;
+                purezaMateriaPrima = 95; 
+                kpiCostos = 60;
+                kpiCalidad = 95;
+                avatar.innerText = "✨";
+                escribirEnConsola("<strong>✨ " + productoSeleccionado + ":</strong> ¡Excelente! Estos componentes certificados son ultra puros. Mis anillos de carbono están listos y estables. ¡Pasemos a los reactores industriales!");
+            }
+            actualizarInterfaz(55);
+            zonaBotones.innerHTML = `<button class="btn" onclick="faseReactores()">Configurar FASE 2: Reactores</button>`;
+        }
+
+        // FASE 2: Reactores
+        function faseReactores() {
+            actualizarInterfaz(65);
+            avatar.innerText = productoSeleccionado === 'Anisol' ? '🌸' : (productoSeleccionado === 'Tolueno' ? '🎨' : '🧪');
+            escribirEnConsola("<strong>[INGENIERÍA DE PROCESOS]:</strong> Debes configurar la temperatura del reactor para hacer reaccionar y derivar el compuesto aromático final. Elige la estrategia de operación:");
+            
+            zonaBotones.innerHTML = `
+                <button class="btn" onclick="elegirReactor('baja')">Temperatura Baja (Seguro pero Lento)</button>
+                <button class="btn" onclick="elegirReactor('alta')">Temperatura Alta (Rápido pero Agresivo)</button>
+            `;
+        }
+
+        function elegirReactor(opcion) {
+            if (purezaMateriaPrima === 50 && opcion === 'alta') {
+                kpiCalidad = 0;
+                kpiTiempo = 30;
+                finalPantalla('desastroso', "<strong>💥 CRÍTICO:</strong> Combinaste materia prima impura con alta temperatura. Las impurezas generaron una reacción térmica descontrolada. ¡El reactor se contaminó y me evaporé por completo! Paro total de planta por seguridad.");
+            } 
+            else if (purezaMateriaPrima === 95 && opcion === 'baja') {
+                kpiTiempo = 40; 
+                actualizarInterfaz(80);
+                avatar.innerText = "⏳";
+                escribirEnConsola("<strong>⏳ " + productoSeleccionado + ":</strong> El proceso fue tan frío y lento que la síntesis tardó el doble de lo planeado. Estoy bien purificado, pero los cronogramas logísticos están al borde del colapso. ¡Hay que despachar ya!");
+                zonaBotones.innerHTML = `<button class="btn" onclick="faseDistribucion()">Ir a FASE 3: Distribución Urgente</button>`;
+            } 
+            else if (purezaMateriaPrima === 50 && opcion === 'baja') {
+                kpiTiempo = 60;
+                kpiCalidad = 45;
+                actualizarInterfaz(80);
+                avatar.innerText = "📦";
+                escribirEnConsola("<strong>📦 " + productoSeleccionado + ":</strong> El proceso fue lento pero seguro. Logré sobrevivir al reactor, aunque arrastro impurezas que reducen el valor de mi lote. Vamos al transporte.");
+                zonaBotones.innerHTML = `<button class="btn" onclick="faseDistribucion()">Ir a FASE 3: Distribución</button>`;
+            } 
+            else { 
+                kpiCalidad = 100;
+                kpiTiempo = 100;
+                actualizarInterfaz(80);
+                avatar.innerText = "🚀";
+                escribirEnConsola("<strong>🚀 " + productoSeleccionado + ":</strong> ¡Sublime! La materia prima pura resistió la alta temperatura perfectamente. La reacción terminó en tiempo récord y con máxima calidad. ¡Directo a la última milla!");
+                zonaBotones.innerHTML = `<button class="btn" onclick="faseDistribucion()">Ir a FASE 3: Distribución Flawless</button>`;
+            }
+        }
+
+        // FASE 3: Distribución
+        function faseDistribucion() {
+            actualizarInterfaz(90);
+            escribirEnConsola("<strong>[LOGÍSTICA DE EXPORTACIÓN]:</strong> El lote está listo en el andén de carga. El cliente internacional espera el despacho prioritario desde la aduana. Elige el modelo de distribución global:");
+            
+            zonaBotones.innerHTML = `
+                <button class="btn" onclick="elegirDistribucion('estandar')">Flete Marítimo Convencional (-$100) | Entrega: 15 días</button>
+                <button class="btn" onclick="elegirDistribucion('expreso')">Flete Aéreo Expreso Internacional (-$300) | Entrega: 24h</button>
+            `;
+        }
+
+        function elegirDistribucion(transporte) {
+            if (transporte === 'estandar') {
+                dinero -= 100;
+                kpiCostos += 20;
+                
+                if (kpiTiempo < 60) { 
+                    finalPantalla('malo', "<strong>😡 ENTREGA TRÁGICA:</strong> Elegiste flete marítimo económico, pero como el proceso en el reactor había sido extremadamente lento, el barco zarpó sin la carga y acumulamos un retraso crítico en puerto. ¡El cliente internacional canceló el contrato por incumplimiento de tiempos!");
+                } else if (purezaMateriaPrima === 50) {
+                    // RESULTADO MEDIO (Impuro + Marítimo)
+                    finalPantalla('medio', "<strong>⚠️ ENTREGA COMPROMETIDA (CALIDAD BAJA):</strong> ¡Llegué al puerto de destino! Lograste salvar el presupuesto usando flete marítimo económico y los tiempos se cumplieron con lo justo. Sin embargo, el laboratorio del cliente detectó que el lote tiene baja pureza (50%). Aceptaron la carga por necesidad urgente, pero emitieron un reporte de no conformidad.");
+                } else {
+                    finalPantalla('excelente', "<strong>🎉 OPERACIÓN REDITUABLE:</strong> ¡Llegué sano y salvo al puerto de destino! Lograste equilibrar los costos usando transporte marítimo convencional y, como los procesos previos en planta fueron rápidos, el tiempo total de tránsito fue aceptable. ¡Cliente internacional satisfecho y costos optimizados!");
+                }
+            } else { // Expreso
+                dinero -= 300;
+                kpiTiempo = 100;
+                
+                if (dinero <= 0) {
+                    finalPantalla('malo', "<strong>💸 QUIEBRA FINANCIERA:</strong> Logré llegar al cliente volando en transporte aéreo exprés, pero los costos logísticos de aduana y flete superaron el presupuesto operativo de la planta. Financieramente la operación fue un fracaso.");
+                } else if (purezaMateriaPrima === 50) {
+                    // RESULTADO MEDIO (Impuro + Aéreo)
+                    finalPantalla('medio', "<strong>⚡ LOGÍSTICA VELOZ, CALIDAD COMPROMETIDA:</strong> ¡Llegué de inmediato vía aérea a la aduana de destino! El tiempo fue récord, pero la velocidad no ocultó los fallos de origen: el cliente recibió un compuesto aromático deficiente y lleno de impurezas. Pagaron el lote, pero redujeron nuestra calificación de proveedores.");
+                } else {
+                    finalPantalla('excelente', "<strong>🏆 TRANSPORTE PERFECTO:</strong> ¡Espectacular! Llegué de manera inmediata vía aérea e impecable a la aduana de destino. El cliente internacional está fascinado con la velocidad del servicio global y la pureza del anillo aromático. ¡Un caso de éxito de logística internacional!");
+                }
+            }
+        }
+
+        // FINALES DEL JUEGO
+        function finalPantalla(tipo, mensaje) {
+            document.getElementById('grafico-resultados').style.display = 'block';
+            
+            if (tipo === 'desastroso') {
+                consola.style.borderLeft = "4px solid #ef4444";
+                avatar.innerText = "💥";
+                actualizarInterfaz(100);
+                escribirEnConsola(mensaje + "<br><br><strong>Resultado:</strong> Penalización financiera total.");
+                mostrarGraficos(kpiCostos, 0, 0);
+                zonaBotones.innerHTML = `<button class="btn btn-reiniciar" onclick="location.reload()">Reconfigurar Planta (Reiniciar)</button>`;
+            } 
+            else if (tipo === 'malo') {
+                consola.style.borderLeft = "4px solid #f97316";
+                avatar.innerText = "📉";
+                actualizarInterfaz(100);
+                escribirEnConsola(mensaje);
+                mostrarGraficos(kpiCostos, kpiCalidad, 20);
+                zonaBotones.innerHTML = `<button class="btn btn-reiniciar" onclick="location.reload()">Intentar Otra Estrategia</button>`;
+            } 
+            else if (tipo === 'medio') {
+                // Interfaz para el Final Medio
+                consola.style.borderLeft = "4px solid #eab308";
+                avatar.innerText = "⚠️";
+                dinero += 500; // Gana menos dinero por penalización de calidad
+                txtDinero.innerText = dinero + " (+$500 Venta con Descuento)";
+                actualizarInterfaz(100);
+                escribirEnConsola(mensaje + "<br><br><strong>Ingeniería de Valor:</strong> Operación completada, pero debes mejorar el control de calidad en origen.");
+                mostrarGraficos(kpiCostos, kpiCalidad, kpiTiempo);
+                zonaBotones.innerHTML = `<button class="btn btn-reiniciar" onclick="location.reload()">Optimizar Proceso (Reiniciar)</button>`;
+            }
+            else if (tipo === 'excelente') {
+                consola.style.borderLeft = "4px solid #22c55e";
+                avatar.innerText = "👑";
+                dinero += 900; 
+                txtDinero.innerText = dinero + " (+$900 Venta)";
+                actualizarInterfaz(100);
+                escribirEnConsola(mensaje + "<br><br><strong>Ingeniería de Valor:</strong> Has demostrado capacidad para gestionar recursos y balancear restricciones.");
+                mostrarGraficos(kpiCostos, kpiCalidad, kpiTiempo);
+                zonaBotones.innerHTML = `<button class="btn" onclick="location.reload()">Simular Otro Compuesto</button>`;
+            }
+        }
+
+        function mostrarGraficos(c, cal, t) {
+            document.getElementById('kpi-costos').style.width = Math.max(0, c) + "%";
+            document.getElementById('kpi-calidad').style.width = Math.max(0, cal) + "%";
+            document.getElementById('kpi-tiempo').style.width = Math.max(0, t) + "%";
+        }
+
+        iniciarJuego();
+    </script>
+</body>
+</html>
